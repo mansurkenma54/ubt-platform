@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ Панель | EduTest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo" style="margin: 0; font-size: 24px;">Edu<span class="highlight">Admin</span></h1>
+        <div class="nav-links">
+            <span style="font-weight: 600;">Мұғалім (Admin)</span>
+            <button id="logoutBtn" class="btn-logout">Шығу</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h2>Жаңа Тест Қосу</h2>
+            <form id="addTestForm" style="margin-top: 20px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="input-group">
+                        <label>Тест атауы</label>
+                        <input type="text" id="tTitle" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Пән</label>
+                        <input type="text" id="tSubject" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Уақыты (минут)</label>
+                        <input type="number" id="tDuration" required min="1" max="240" value="120">
+                    </div>
+                    <div class="input-group">
+                        <label>Сипаттама</label>
+                        <input type="text" id="tDesc" placeholder="Қосымша ақпарат...">
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-top: 20px;">
+                    <label>Сұрақтарды енгізу (Формат бойынша)</label>
+                    <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5;">
+                        <b>Формат:</b> <br>
+                        <code>&lt;q1&gt; Сұрақ мәтіні<br>
+                        &lt;v-t&gt; Дұрыс жауап<br>
+                        &lt;v&gt; Қате жауап<br>
+                        </code><br>
+                        Сәйкестендіру үшін: <code>&lt;q2&gt;</code>, Көп жауап үшін: <code>&lt;q3&gt;</code>.<br>
+                        "v-t" - дұрыс (true) жауап, "v" - қате (false) жауап.
+                    </div>
+                    <textarea id="tQuestionsRaw" required style="width: 100%; height: 300px; padding: 15px; border: 1px solid var(--border); border-radius: 8px; font-family: monospace; resize: vertical;"></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn" style="margin-top: 20px;" id="submitTestBtn">Тестті Сақтау</button>
+                <div id="adminMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

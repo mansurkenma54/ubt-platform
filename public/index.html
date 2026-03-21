@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ҰБТ Платформасы | Кіру</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1 class="logo">Edu<span class="highlight">Test</span></h1>
+            
+            <div class="tabs">
+                <button class="tab-btn active" id="loginTab">Кіру</button>
+                <button class="tab-btn" id="registerTab">Тіркелу</button>
+            </div>
+
+            <!-- Кіру формасы -->
+            <form id="loginForm" class="auth-form active-form">
+                <div class="input-group">
+                    <label>Лақап аты (Nickname)</label>
+                    <input type="text" id="loginNickname" required>
+                </div>
+                <div class="input-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="primary-btn">Жүйеге кіру</button>
+            </form>
+
+            <!-- Тіркелу формасы -->
+            <form id="registerForm" class="auth-form hidden-form">
+                <div class="input-group">
+                    <label>Толық Аты-жөні</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="input-group">
+                    <label>Лақап аты (Nickname)</label>
+                    <input type="text" id="regNickname" required>
+                </div>
+                <div class="input-group">
+                    <label>Мектеп</label>
+                    <input type="text" id="regSchool" required>
+                </div>
+                <div class="input-group">
+                    <label>Сынып</label>
+                    <select id="regGrade" required>
+                        <option value="10">10-сынып</option>
+                        <option value="11">11-сынып</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Құпиясөз</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="primary-btn">Тіркелу</button>
+            </form>
+
+            <div id="authMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

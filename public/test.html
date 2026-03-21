@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Тапсыру | EduTest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container" style="max-width: 760px;">
+
+        <!-- Sticky test header with title + timer -->
+        <div class="test-header">
+            <div style="min-width: 0;">
+                <h2 id="testTitle" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Тест жүктелуде…</h2>
+                <div class="test-subject-label" id="testSubject"></div>
+            </div>
+            <div class="timer" id="timerDisplay">00:00</div>
+        </div>
+
+        <!-- Loading indicator -->
+        <div id="loader" style="text-align: center; padding: 60px 20px;">
+            <div style="font-size: 36px; margin-bottom: 12px;">⏳</div>
+            <h3 style="color: var(--text-muted); font-weight: 500;">Сұрақтар жүктелуде…</h3>
+        </div>
+
+        <!-- Question container -->
+        <div id="questionContainer" style="display: none;">
+
+            <!-- Progress -->
+            <div class="question-progress">
+                Сұрақ <span id="currentQuestionNum">1</span> / <span id="totalQuestions"></span>
+            </div>
+
+            <!-- Progress bar -->
+            <div style="height: 5px; background: var(--border); border-radius: 99px; margin-bottom: 18px; overflow: hidden;">
+                <div id="progressBar" style="height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.4s ease; width: 0%;"></div>
+            </div>
+
+            <!-- Question and options -->
+            <div class="question-block">
+                <div class="question-text" id="qText"></div>
+                <div id="optionsContainer">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Navigation buttons -->
+            <div class="navigation-btns">
+                <button class="secondary-btn" id="prevBtn">← Артқа</button>
+                <div id="finishBtnContainer" style="display: none; flex: 1; margin-left: 12px;">
+                    <button class="primary-btn" id="finishBtn" style="background: var(--success); margin: 0; width: 100%;">✓ Аяқтау</button>
+                </div>
+                <button class="primary-btn" id="nextBtn" style="margin: 0; flex: 1;">Келесі →</button>
+            </div>
+
+        </div>
+
+        <!-- Result screen -->
+        <div id="resultScreen" style="display: none;" class="result-screen">
+            <h1>🎉</h1>
+            <h2>Тест аяқталды!</h2>
+            <div class="result-score">
+                Нәтиже: <span id="finalScore">0</span> балл
+            </div>
+            <p style="color: var(--text-muted); font-size: 15px;">Уақыт жұмсалды: <span id="timeSpent">00:00</span></p>
+            <button class="primary-btn" onclick="window.location.href='student.html'" style="margin-top: 28px; max-width: 280px; margin-left: auto; margin-right: auto;">
+                ← Басты бетке оралу
+            </button>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/test.js"></script>
+</body>
+</html>

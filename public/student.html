@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оқушы Кабинеті | EduTest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sticky navbar -->
+    <nav class="navbar">
+        <h1 class="logo" style="margin: 0; font-size: 22px;">Edu<span class="highlight">Test</span></h1>
+        <div class="nav-links">
+            <span id="studentName" style="font-weight: 600; font-size: 14px;"></span>
+            <button id="logoutBtn" class="btn-logout">Шығу</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Tabs -->
+        <div class="tabs" style="justify-content: flex-start;">
+            <button class="tab-btn active" id="testsTab">📝 Тесттер</button>
+            <button class="tab-btn" id="ratingTab">🏆 Рейтинг</button>
+        </div>
+
+        <!-- Tests list section -->
+        <div id="testsSection">
+            <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Қол жетімді Тесттер</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 0;">Тестті таңдап, бастаңыз!</p>
+            <div id="testsList" class="grid-container">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <!-- Leaderboard section -->
+        <div id="ratingSection" style="display: none;">
+            <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 4px;">Жалпы Рейтинг</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 0;">Ең жоғары балл алған үздік оқушылар</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Орын</th>
+                            <th>Аты-жөні</th>
+                            <th>Мектеп / Сынып</th>
+                            <th>Тест</th>
+                            <th>Балл</th>
+                            <th>Уақыт</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
