@@ -1,23 +1,16 @@
-# ҰБТ Платформасы — EduTest
+# EduTest
 
-ҰБТ-ға дайындалуға арналған онлайн тест платформасы.
+An online practice platform for the UNT, Kazakhstan's university entrance test.
 
-## Мүмкіндіктері
-- 📝 Онлайн тест тапсыру (бөлімдер: бір жауап, сәйкестендіру, көп жауап)
-- ⏱ Таймер және прогресс индикаторы
-- 🏆 Рейтинг жүйесі
-- 📱 Мобильдік телефонға бейімделген дизайн
-
-## Технологиялар
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Node.js, Express.js
-- **Database:** PostgreSQL (Neon)
-- **Deployment:** Netlify (Serverless Functions)
-
-## Іске қосу
+- Single answer, matching and multiple answer questions
+- Timer and progress bar
+- Leaderboard
+- Admin page for managing tests
 
 ```bash
 cd server
 npm install
 npm start
 ```
+
+**Stack:** JavaScript, Node.js, Express, PostgreSQL (Neon), Netlify Functions
